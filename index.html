@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>  MARUF -</title>
+    <style>
+        /* General Styles */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #121212;
+            color: #E0E0E0;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            height: 100vh;
+            box-sizing: border-box;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 420px;
+            padding: 20px;
+            box-sizing: border-box;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        h1, h2, h3 {
+            margin: 0;
+        }
+
+        /* Top Bar & Goal */
+        .top-bar {
+            width: 100%;
+            max-width: 420px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .app-name {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #FFFFFF;
+        }
+
+        .goal {
+            font-size: 1.2em;
+            font-weight: 500;
+            color: #00A65A; /* Green accent color */
+            padding: 5px 10px;
+            border-radius: 20px;
+            border: 1px solid #00A65A;
+        }
+
+        /* Card Sections */
+        .card {
+            background-color: #1E1E1E;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .card-title {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: #FFFFFF;
+        }
+
+        /* Progress Section */
+        .progress-metrics {
+            display: flex;
+            justify-content: space-around;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .metric {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .metric-value {
+            font-size: 1.1em;
+            font-weight: bold;
+        }
+
+        .metric-label {
+            font-size: 0.8em;
+            color: #B0B0B0;
+        }
+
+        .progress-bar-container {
+            height: 8px;
+            background-color: #333;
+            border-radius: 4px;
+            margin-bottom: 15px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%; /* Example progress, will be updated by JS */
+            background-color: #00A65A; /* Green accent color */
+            transition: width 0.4s ease-in-out;
+        }
+
+        .btn-start {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background-color: #007BFF; /* Blue accent color */
+            color: #FFFFFF;
+            text-align: center;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1em;
+            transition: background-color 0.3s;
+        }
+
+        .btn-start:hover {
+            background-color: #0056b3;
+        }
+        
+        /* Referral Section */
+        .referral-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .referral-btn {
+            padding: 10px 15px;
+            background-color: #007BFF; /* Blue accent color */
+            color: #FFFFFF;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background-color 0.3s;
+        }
+
+        .referral-btn:hover {
+            background-color: #0056b3;
+        }
+
+        /* Bottom Navigation Bar */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            max-width: 420px;
+            background-color: #1E1E1E;
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            border-top: 1px solid #333;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: #B0B0B0;
+            font-size: 0.7em;
+            transition: color 0.3s;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            color: #007BFF;
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <div class="app-name">MARUF</div>
+        <div class="goal">$100 Goal</div>
+    </div>
+    <div class="container">
+        <div class="card">
+            <h3 class="card-title">Today's Tasks</h3>
+            <div class="progress-metrics">
+                <div class="metric">
+                    <div class="metric-value">0</div>
+                    <div class="metric-label">Total Tasks</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-value">0</div>
+                    <div class="metric-label">Completed</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-value">0</div>
+                    <div class="metric-label">Remaining</div>
+                </div>
+            </div>
+            <div class="progress-bar-container">
+                <div class="progress-bar" style="width: 0%;"></div>
+            </div>
+            <a href="#" class="btn-start" id="startButton">Start Earning ►</a>
+        </div>
+
+        <div class="card">
+            <h3 class="card-title">Refer & Earn</h3>
+            <div class="referral-info">
+                <span>Total Referrals: 0</span>
+                <a href="#" class="referral-btn">Invite Friend</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="bottom-nav">
+        <a href="#" class="nav-item active">
+            <span class="icon">🏠</span>
+            <span>Home</span>
+        </a>
+        <a href="#" class="nav-item">
+            <span class="icon">💰</span>
+            <span>Earn</span>
+        </a>
+        <a href="#" class="nav-item">
+            <span class="icon">💳</span>
+            <span>Withdraw</span>
+        </a>
+        <a href="#" class="nav-item">
+            <span class="icon">📜</span>
+            <span>W. History</span>
+        </a>
+        <a href="#" class="nav-item">
+            <span class="icon">👤</span>
+            <span>Profile</span>
+        </a>
+    </div>
+
+    <script src="https://ad.gigapub.tech/script?id=3094"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', (event) => {
+            const startButton = document.getElementById('startButton');
+
+            if (startButton) {
+                startButton.addEventListener('click', function(e) {
+                    e.preventDefault();
+
+                    // Check if the Gigapub ad function exists before calling it
+                    if (window.showGiga) {
+                        window.showGiga()
+                            .then(() => {
+                                // ✅ Reward logic goes here
+                                // For example:
+                                // alert("Ad shown successfully! You've earned a reward.");
+                                console.log("Gigapub ad shown successfully.");
+                            })
+                            .catch(e => {
+                                // ❌ Handle errors here
+                                console.error("Gigapub ad failed to show:", e);
+                            });
+                    } else {
+                        console.error('Gigapub SDK is not loaded. Cannot show ad.');
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
